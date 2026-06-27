@@ -1,5 +1,42 @@
 
 ### git
+
+#### 多环境开发同步（推荐）
+
+开发中、尚未整理成正式提交的修改，使用 WIP 分支同步，避免 `git-sync` 自动提交到 `master` 造成提交线混乱。
+
+```bash
+# 离开当前机器前：同步开发中代码到 wip/<user>/<repo>
+gsw "handoff env.j work"
+
+# 另一台机器接手：切到对应 WIP 分支
+gswi
+
+# 预览 WIP 同步内容
+gswv "preview handoff"
+
+# 查看当前 repo 默认 WIP 分支名
+gswb
+```
+
+完成开发后整理正式提交：
+
+```bash
+# 从 WIP 分支 squash 到正式分支并提交
+gimprove improvement/env-j-workflow "feat(env): improve env.j development workflow"
+
+# 验证完成后，合并回 master 并推送（优先 fast-forward；分叉时创建 merge commit）
+gmastermerge
+```
+
+批量同步任务 `/home/jim/wsl/sync_task.sh` 已采用混合策略：
+
+| 状态 | 同步方式 |
+| --- | --- |
+| 有未提交修改或未追踪文件 | `git-sync-wip` -> `wip/<user>/<repo>` |
+| 工作区 clean | `git-sync` |
+| `sre_work` | 固定 `git-sync` |
+
 #### 方案1: 手動控制同步目標
 ```
 # 只推送到origin，讓GitHub Actions處理同步
