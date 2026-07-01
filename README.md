@@ -6,7 +6,7 @@
 开发中、尚未整理成正式提交的修改，使用 WIP 分支同步，避免 `git-sync` 自动提交到 `master` 造成提交线混乱。
 
 ```bash
-# 离开当前机器前：同步开发中代码到 wip/<user>/<repo>
+# 离开当前机器前：同步开发中代码到 wip 分支
 gsw "handoff env.j work"
 
 # 另一台机器接手：切到对应 WIP 分支
@@ -33,7 +33,7 @@ gmastermerge
 
 | 状态 | 同步方式 |
 | --- | --- |
-| 有未提交修改或未追踪文件 | `git-sync-wip` -> `wip/<user>/<repo>` |
+| 有未提交修改或未追踪文件 | `git-sync-wip` -> `wip` |
 | 工作区 clean | `git-sync` |
 | `sre_work` | 固定 `git-sync` |
 
